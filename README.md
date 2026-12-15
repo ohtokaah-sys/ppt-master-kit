@@ -29,7 +29,7 @@ PPT 生成是黑盒——无法复用历史优秀设计、无法批量逆向、�
 
 ```
 原始 PPTX/PDF → ppt-dna-extract → DNA JSON/MD → dna_to_pptmaster → PPT Master 重建
-                                                   ↑ 校准样本（dna/）指导映射
+                                                   ↑ 本地产物（运行 `ppt-dna-extract.py` 后生成，不随仓发布）指导映射
 打回重做 → ppt-redo skill（7 条铁律）→ 全量重建
 ```
 
