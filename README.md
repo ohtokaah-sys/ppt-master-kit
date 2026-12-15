@@ -22,7 +22,7 @@ PPT 生成是黑盒——无法复用历史优秀设计、无法批量逆向、�
 | `skills/ppt-visual-extraction/` | 视觉描述双层提取（Mode A DNA 分析 / Mode B 单页逆向） |
 | `skills/ppt-redo/` | PPT 打回重做流水线（三层架构、七条铁律） |
 | `references/slide-pattern-spec.md` | 版式模式规格 |
-| `dna/` | 校准 DNA 样本（4 份，含模板/合并/案例，客户名已泛化） |
+| `dna/` | 本地产物：运行 `scripts/ppt-dna-extract.py` 后生成，**不随仓发布**（样本含客户内容，需自行脱敏） |
 | `docs/安装说明.md` | 安装 + 依赖 + 验证 |
 
 ## 工作流
