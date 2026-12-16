@@ -5,6 +5,8 @@ PPT Master 增强工具链 — 设计 DNA 提取 / 映射 / 对比 / 打回重�
 > 上游引擎: [PPT Master](https://github.com/HugoHe/ppt-master)（MIT, Hugo He）— 本仓库是其**增强包**，不包含引擎本体，提供 DNA 工具链与技能
 > 上游 Agent 框架: [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
 
+> **历史说明**：本仓在 2026-08-06 首次公开发布时以 clean tree 重建历史（清除内网路径与客户素材）；此后提交连续、未再重写。
+
 ## 5 分钟先跑最小闸
 
 ```bash
