@@ -30,7 +30,7 @@ PPT 生成是黑盒——无法复用历史优秀设计、无法批量逆向、�
 ## 不能干什么（已知限制）
 
 - **不含 PPT Master 引擎本体**：本仓只给 DNA 工具链与 skill，生成本体需自行安装上游引擎
-- **「快速开始」第 3 步照抄必挂**：`scripts/dna_to_pptmaster.py` 顶部 `from dna_schema import validate, sget`，而 `dna_schema` **全仓不存在**（无文件、无依赖声明），需自备该模块；缺它这一步导入即 `ModuleNotFoundError`，不是「配一下就能跑」
+- **`dna_schema` 已随仓提供**：`scripts/dna_schema.py`（`dna_to_pptmaster.py` 依赖的 validate/sget），导入冒烟已纳入 `tools/check.sh`。
 - **视觉层依赖外部视觉模型 API**：不配置 API 只能走机械层提取，视觉表面 DNA 为空
 - **仓内 `/tmp` 字面量 21 行、分布 7 个文件**（`scripts/` 与 `skills/` 的示例、批处理路径）：这些是**演示与测试路径，不是部署依赖**，部署只认 `TMPDIR`。复跑核对：`git grep -c "/tmp" -- scripts skills | awk -F: '{s+=$2}END{print s+0}'` → 现读 21（7 个文件；整仓计数会多 1 行，多的就是本条说明自己）
 - `dna/` 是本地产物（样本含客户内容），不随仓发布，需自行脱敏
@@ -43,7 +43,7 @@ PPT 生成是黑盒——无法复用历史优秀设计、无法批量逆向、�
 | `scripts/ppt-dna-map.py` | DNA → 弹药库映射 |
 | `scripts/ppt-dna-compare.py` | DNA 对比（重建质量评估） |
 | `scripts/accountability_check.py` | 提取责任校验 |
-| `scripts/dna_to_pptmaster.py` | DNA → 引擎注入格式转换（⚠️ 依赖仓外 `dna_schema`） |
+| `scripts/dna_to_pptmaster.py` | DNA → 引擎注入格式转换（依赖同目录 `scripts/dna_schema.py`） |
 | `scripts/ppt-mechanical-extract.py` | 机械层提取（结构/布局） |
 | `skills/ppt-visual-extraction/` | 视觉描述双层提取（Mode A DNA 分析 / Mode B 单页逆向） |
 | `skills/ppt-redo/` | PPT 打回重做流水线（三层架构、七条铁律） |
@@ -67,7 +67,7 @@ PPT 生成是黑盒——无法复用历史优秀设计、无法批量逆向、�
 pip install python-pptx pymupdf pillow openai
 # 2. 提取一份 PPT 的 DNA（fitz 缺了会直接 ModuleNotFoundError，不是可选依赖）
 python3 scripts/ppt-dna-extract.py <your.pptx> --out dna/
-# 3. 转成引擎注入格式 —— ⚠️ 依赖本地 dna_schema 模块（不在本仓，需自备），缺它这步必挂
+# 3. 转成引擎注入格式 —— 依赖同目录 scripts/dna_schema.py（本仓已含）
 python3 scripts/dna_to_pptmaster.py dna/<your-dna>.json > spec.md
 ```
 
