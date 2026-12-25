@@ -13,7 +13,7 @@ PPT Master 增强工具链 — 设计 DNA 提取 / 映射 / 对比 / 打回重�
 git clone https://github.com/ohtokaah-sys/ppt-master-kit && cd ppt-master-kit && bash tools/check.sh; echo "RC=$?"
 ```
 
-期望末行：`SUMMARY pass=2 fail=0 skip=0`，RC=0。缺依赖时这一关会打印 `SKIP import smoke —— 缺依赖模块 <名字>` 并给出 `pip install` 装法——**SKIP 不计入 pass，也不冒充通过**。
+以命令实际末行为准：依赖齐全时三项全 PASS、末行 `skip=0`、RC=0；缺依赖时对应冒烟项打印 `SKIP import smoke … —— 缺依赖模块 <名字>` 并给出 `pip install` 装法，末行 `skip>0`、RC=2。**SKIP 不计入 pass，也不冒充通过**。
 
 ## 这是什么
 
